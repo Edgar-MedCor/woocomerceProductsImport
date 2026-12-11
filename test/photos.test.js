@@ -204,13 +204,18 @@ test('Reporte sin fotos: un renglón por producto publicado sin foto, con SKU, n
     const rows = [];
     wb.getWorksheet('Sin fotos').eachRow((r, i) => { if (i > 1) rows.push(r.values.slice(1, 8)); });
     const bySku = Object.fromEntries(rows.map((r) => [r[0], r]));
-    assert.deepEqual(Object.keys(bySku).sort(), ['BOL48901OS015', 'RD45747']);
+    assert.deepEqual(rows.map((r) => r[0]), ['BOL48901OS015', 'RD45747', 'RD45747S002', 'RD45747M002', 'RD45747S001', 'RD45747M001']);
     assert.deepEqual(bySku.BOL48901OS015.slice(0, 5), ['BOL48901OS015', 'Bolsa Rafia', 12, 'Publicado', 'Simple']);
     assert.equal(bySku.RD45747[2], 15); // suma del inventario de sus variaciones
     assert.equal(bySku.RD45747[4], 'Variable (4 variaciones)');
     assert.match(bySku.RD45747[6], /^Sí: fotos en Medios para 2 de 4/);
     assert.match(bySku.BOL48901OS015[6], /^No/);
+    // Each variation without a photo, under its model, with its own SKU, color and stock.
+    assert.deepEqual(bySku.RD45747M001.slice(0, 5), ['RD45747M001', 'Pantalon Amplio - Blanco', 7, 'Activa', 'Variación de RD45747']);
+    assert.match(bySku.RD45747M001[6], /^Sí: tiene fotos en Medios/); // RD45747001 (estilo+color)
+    assert.match(bySku.RD45747S002[6], /^No: faltan fotos/);
     assert.equal(summary['Productos sin foto'], 2);
+    assert.equal(summary['Variaciones sin foto (listadas debajo de su modelo)'], 4);
     assert.equal(summary['Los arregla "Revisar fotos" (Medios o galería del padre)'], 1);
   } finally {
     media.refreshMediaIndex = realRefresh;
