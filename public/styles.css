@@ -491,13 +491,15 @@ button.toast-close:hover { background: var(--surface-3); color: var(--text); }
 
 /* ---------- Color ----------
    Más color sin cambiar la estructura: fondo con tinte, franja de color en
-   cada tarjeta, indicadores rellenos, encabezados de tabla y botones en azul. */
+   cada tarjeta, indicadores rellenos y encabezados de tabla con tinte azul. */
 :root {
   --teal: #0e8a8a;
   --teal-bg: #ddf3f2;
   --violet: #6a4cc7;
   --violet-bg: #ece7fb;
   --accent-bg: #e3eefd;
+  --navy: #24466f;
+  --navy-hover: #1a3150;
 }
 body {
   background:
@@ -508,13 +510,13 @@ body {
 }
 .topbar { background: linear-gradient(90deg, #17304f, #1f4a7a 55%, #146a72); }
 
-/* Botón principal en azul vivo; el secundario con borde de color */
-button, .button { background: var(--accent); }
-button:hover, .button:hover { background: #1f6fd6; }
-button.secondary, .button.secondary { color: var(--accent); border-color: #bcd3f5; }
-button.secondary:hover, .button.secondary:hover { background: var(--accent-bg); border-color: var(--accent); }
-button[aria-busy="true"]:disabled { background: var(--accent); }
-button.secondary[aria-busy="true"]:disabled { color: var(--accent); }
+/* Botones en azul marino, como la barra superior */
+button, .button { background: var(--navy); }
+button:hover, .button:hover { background: var(--navy-hover); }
+button.secondary, .button.secondary { color: var(--navy); border-color: #c3d2e6; }
+button.secondary:hover, .button.secondary:hover { background: var(--accent-bg); border-color: var(--navy); }
+button[aria-busy="true"]:disabled { background: var(--navy); }
+button.secondary[aria-busy="true"]:disabled { color: var(--navy); }
 
 /* Franja de color arriba de cada tarjeta */
 .card { border-top: 3px solid var(--accent); }
