@@ -488,3 +488,54 @@ button.toast-close:hover { background: var(--surface-3); color: var(--text); }
   .table th:nth-child(4), .table td:nth-child(4) { display: none; }
   .toasts { top: 16px; }
 }
+
+/* ---------- Color ----------
+   Más color sin cambiar la estructura: fondo con tinte, franja de color en
+   cada tarjeta, indicadores rellenos, encabezados de tabla y botones en azul. */
+:root {
+  --teal: #0e8a8a;
+  --teal-bg: #ddf3f2;
+  --violet: #6a4cc7;
+  --violet-bg: #ece7fb;
+  --accent-bg: #e3eefd;
+}
+body {
+  background:
+    radial-gradient(1100px 520px at 0% 0%, rgba(47, 128, 237, .10), transparent 60%),
+    radial-gradient(900px 480px at 100% 30%, rgba(14, 138, 138, .08), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+.topbar { background: linear-gradient(90deg, #17304f, #1f4a7a 55%, #146a72); }
+
+/* Botón principal en azul vivo; el secundario con borde de color */
+button, .button { background: var(--accent); }
+button:hover, .button:hover { background: #1f6fd6; }
+button.secondary, .button.secondary { color: var(--accent); border-color: #bcd3f5; }
+button.secondary:hover, .button.secondary:hover { background: var(--accent-bg); border-color: var(--accent); }
+button[aria-busy="true"]:disabled { background: var(--accent); }
+button.secondary[aria-busy="true"]:disabled { color: var(--accent); }
+
+/* Franja de color arriba de cada tarjeta */
+.card { border-top: 3px solid var(--accent); }
+.stock-card, .merge-card { border-top-color: var(--run); }
+section[data-view="photos"] > .card:first-child { border-top-color: var(--teal); }
+#dashWarningsCard { border-top-color: var(--run); }
+section[data-view="orphans"] .card:not(.merge-card) { border-top-color: var(--violet); }
+section[data-view="history"] .card { border-top-color: var(--teal); }
+section[data-view="sync"] > .grid > .card[data-perm="attributes"] { border-top-color: var(--violet); }
+section[data-view="sync"] > .grid > .card:first-child { border-top-color: var(--teal); }
+
+/* Indicadores con relleno del color de su estado */
+.tile { background: var(--accent-bg); border-color: #cddff8; }
+.tile::before { background: var(--accent); }
+.tile span { color: #1d5fb8; }
+.tile.warn { background: var(--run-bg); border-color: #f3d9a4; }
+.tile.err { background: var(--err-bg); border-color: #f6c4bd; }
+.tile.ok { background: var(--ok-bg); border-color: #b9e4c8; }
+button.tile { background: var(--run-bg); }
+button.tile:hover { background: #ffe6b3; border-color: var(--run); }
+
+/* Encabezados de tabla con tinte azul */
+.table th, .small-table th { background: var(--accent-bg); color: #24508f; }
+.table tbody tr:hover td, .small-table tbody tr:hover td { background: #f2f7fe; }

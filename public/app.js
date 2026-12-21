@@ -519,7 +519,7 @@ $('#pushBtn').addEventListener('click', async () => {
           ['Pasan a su padre Variable', count('into-parent') || null],
           ['Solo cambia el SKU', count('rename') || null],
         ]),
-        el('p', { class: 'callout warning' }, 'Los productos por color y los simples que se juntan van a la papelera de WordPress y sus URLs dejan de funcionar. Todo se puede regresar con "Deshacer" desde el Historial (si nadie modifica los modelos nuevos antes).')),
+        el('p', { class: 'callout warning' }, 'Los productos anteriores van a la papelera y sus URLs dejan de funcionar. Se puede deshacer desde el Historial.')),
     });
     if (ok) {
       const body = { styles, names: Object.fromEntries(styles.filter((st) => groups.get(st)?.mode === 'merge' && names.has(st)).map((st) => [st, names.get(st).trim()])) };
@@ -577,7 +577,7 @@ $('#forcePullBtn').addEventListener('click', async () => {
     title: 'Sobrescribir el Excel',
     tone: 'danger',
     okText: 'Sobrescribir',
-    body: 'Se reemplazará el Excel con lo que hay hoy en la tienda. Los cambios que no se hayan subido se perderán (OneDrive guarda la versión anterior en su historial).',
+    body: 'Se reemplaza el Excel con lo que hay en la tienda. Lo que no hayas subido se pierde.',
   });
   if (ok) startPull(true, $('#forcePullBtn'));
 });
@@ -779,8 +779,8 @@ function renderManualSales(job, editable) {
   if (!saleChoices.has(job.id)) saleChoices.set(job.id, new Set());
   const chosen = saleChoices.get(job.id);
   $('#manualSalesHelp').textContent = editable
-    ? `${list.length} producto(s) tienen precio rebajado en la tienda que NO viene en el archivo (alguien lo puso a mano). Marca los que deben regresar a su precio normal; los que no marques se conservan como están, con sus fechas.`
-    : `${list.length} producto(s) tienen precio rebajado en la tienda que no viene en el archivo. Solo quien hizo la revisión puede elegir.`;
+    ? `${list.length} producto(s) tienen una rebaja puesta a mano. Marca los que regresan a precio normal.`
+    : `${list.length} producto(s) tienen una rebaja puesta a mano. Solo quien hizo la revisión puede elegir.`;
   $('#manualSalesActions').classList.toggle('hidden', !editable);
   const update = () => {
     $('#manualSalesCount').textContent = `${chosen.size} de ${list.length} regresan a precio normal`;
@@ -844,9 +844,9 @@ function renderMergeBox(job, editable) {
   const taken = new Set(job.details.slugsTaken || []);
   const withErrors = groups.filter((g) => !g.ok).length;
   $('#mergeHelp').textContent = (editable
-    ? 'Desmarca los que no quieras tocar. En los modelos nuevos puedes cambiar el nombre: de él sale la URL.'
+    ? 'Desmarca los que no quieras tocar. El nombre define la URL.'
     : 'Solo quien hizo la revisión puede elegir y confirmar.')
-    + (withErrors ? ` ${withErrors} estilo(s) tienen errores y no se pueden corregir aquí (ver la tabla de abajo).` : '');
+    + (withErrors ? ` ${withErrors} con errores (ver la tabla).` : '');
   $('#mergeActions').classList.toggle('hidden', !editable);
   const update = () => {
     $('#mergeCount').textContent = `${chosen.size} de ${groups.filter((g) => g.ok).length} estilos marcados`;
@@ -1091,7 +1091,7 @@ async function linkFolder(w, input, button, fail) {
   linkDrafts.delete(w.folderId);
   // Sale de la lista al momento; pasa a "Carpetas pendientes" cuando termine de actualizarse el tablero.
   if (dashData?.avisos) dashData.avisos = dashData.avisos.filter((a) => a.folderId !== w.folderId || !(a.unmatched || a.kind === 'link-broken'));
-  toast(`Carpeta relacionada con ${target.label}. Sale de esta lista y aparecerá en "Carpetas pendientes" cuando termine de actualizarse el tablero.`, 'success');
+  toast(`Relacionada con ${target.label}. Pasa a "Carpetas pendientes" al actualizar el tablero.`, 'success');
   renderDashboard(true);
   watchDashboard();
 }
@@ -1208,8 +1208,8 @@ function renderOrphans(refreshing) {
 // ---------- historial ----------
 async function loadHistory() {
   $('#historyScope').textContent = me.role === 'admin'
-    ? 'Ves las sincronizaciones de todo el equipo.'
-    : 'Aquí ves solo lo que hiciste tú. Lo que hacen los demás te llega en "Avisos", arriba a la derecha.';
+    ? 'Todo el equipo.'
+    : 'Solo lo tuyo. Lo de los demás llega en Avisos.';
   $('#runsBody').replaceChildren(loadingRow(5, 'Cargando historial…'));
   let runs;
   try {
